@@ -5,6 +5,33 @@
   var PHOTO_BASE = 'assets/images/projects/';
   var VIDEO_BASE = 'assets/videos/';
   var PROJECTS = {
+    'mercedes-e53': {
+      title: 'Mercedes-AMG E53 Coupe',
+      alts: [
+        'Black Mercedes-AMG E53 coupe, front three-quarter view',
+        'Black Mercedes-AMG E53 coupe parked outside the studio',
+        'Close view of the front of a black Mercedes-AMG E53 coupe',
+        'Rear of a black Mercedes-AMG E53 coupe',
+        'Black wheel with a red brake caliper on a Mercedes-AMG E53 coupe',
+        'Black Mercedes-AMG E53 coupe from the front corner'
+      ]
+    },
+    'hyundai-suv': {
+      title: 'Hyundai SUV',
+      alts: [
+        'Black Hyundai SUV parked outside the studio',
+        'Side view of a black Hyundai SUV',
+        'Close view of a chrome wheel on a black Hyundai SUV'
+      ]
+    },
+    'tesla-model-y': {
+      title: 'Tesla Model Y',
+      alts: ['Gray Tesla Model Y in the studio bay under the hexagon lights']
+    },
+    'porsche-911': {
+      title: 'Porsche 911 Turbo',
+      alts: ['Rear of a silver Porsche 911 Turbo on a lift in the studio']
+    },
     'mercedes-gle': {
       title: 'Mercedes-Benz GLE',
       alts: [
@@ -23,30 +50,6 @@
         'White Audi TT parked in the studio bay'
       ]
     },
-    'paint-correction': {
-      title: 'Paint Correction',
-      alts: [
-        'Dual-action polisher with a blue pad on a black door'
-      ]
-    },
-    'ceramic-coating': {
-      title: 'Ceramic Coating',
-      alts: [
-        'Coating poured onto an applicator and wiped across glossy black paint'
-      ]
-    },
-    'ppf-install': {
-      title: 'PPF Installation',
-      alts: [
-        'Paint protection film squeegeed onto a green bumper'
-      ]
-    },
-    'mercedes-amg': {
-      title: 'Mercedes-AMG',
-      alts: [
-        'Studio hexagon lights reflecting in black paint'
-      ]
-        },
     'red-corvette': {
       title: 'Red Corvette',
       alts: [
@@ -61,7 +64,9 @@
         'White Chevrolet SUV facing the camera in the studio bay',
         'White Chevrolet SUV, front three-quarter view in the studio',
         'White Chevrolet SUV with a film sheet laid on the hood',
-        'Technician working on the door of the white Chevrolet'
+        'Technician working on the door of the white Chevrolet',
+        'Two installers wrapping the roof of the white Chevrolet in black film',
+        'White Chevrolet with a roof wrap going on in the studio bay'
       ]
     },
     'toyota-sedan': {
@@ -80,6 +85,26 @@
   };
 
   var PROJECT_INFO = {
+    'mercedes-e53': {
+      tag: 'Photos',
+      desc: 'A black Mercedes-AMG E53 coupe photographed outside the studio: front, rear and wheel details.',
+      chips: []
+    },
+    'hyundai-suv': {
+      tag: 'Photos',
+      desc: 'A black Hyundai SUV photographed outside the studio.',
+      chips: []
+    },
+    'tesla-model-y': {
+      tag: 'Studio photos',
+      desc: 'A gray Tesla Model Y in the studio bay under the hexagon lights.',
+      chips: []
+    },
+    'porsche-911': {
+      tag: 'Studio photos',
+      desc: 'A silver Porsche 911 Turbo on the lift in the studio.',
+      chips: []
+    },
     'mercedes-gle': {
       tag: 'Studio photos',
       desc: 'A black Mercedes-Benz GLE in the Zephyr Customz studio bay, photographed from the front and the side.',
@@ -90,30 +115,6 @@
       desc: 'A white Audi TT parked in the Zephyr Customz studio bay.',
       chips: []
     },
-    'paint-correction': {
-      tag: 'Paint Correction',
-      media: 'video',
-      desc: 'Machine polishing on black paint in the studio. Polishing levels out surface marks and brings the gloss back before protection goes on.',
-      chips: ['Machine Polish', 'Paint Correction']
-    },
-    'ceramic-coating': {
-      tag: 'Ceramic Coating',
-      media: 'video',
-      desc: 'Ceramic coating poured onto an applicator and worked into glossy black paint by hand.',
-      chips: ['Ceramic Coating', 'Hand Applied']
-    },
-    'ppf-install': {
-      tag: 'Paint Protection Film',
-      media: 'video',
-      desc: 'Clear paint protection film going onto a green bumper. The film is laid wet, steamed, squeegeed down and worked around the edges by hand.',
-      chips: ['PPF Install', 'Hand Squeegee']
-    },
-    'mercedes-amg': {
-      tag: 'Studio video',
-      media: 'video',
-      desc: 'A black Mercedes-AMG in the studio, with the hexagon lights reflecting in the paint.',
-      chips: []
-        },
     'red-corvette': {
       tag: 'Photos',
       desc: 'A red Corvette photographed from three angles.',
@@ -121,7 +122,7 @@
     },
     'white-chevrolet': {
       tag: 'Studio photos',
-      desc: 'A white Chevrolet SUV in the studio bay, from the front and the side, with film work in progress.',
+      desc: 'A white Chevrolet SUV in the studio bay, from the front and the side, with film work and a black roof wrap in progress.',
       chips: []
     },
     'toyota-sedan': {
@@ -307,6 +308,92 @@
     e.preventDefault();
     openChat();
   });
+
+  /* ---------- Contact form: posts to a GHL inbound webhook ---------- */
+  var leadForm = document.getElementById('lead-form');
+  if (leadForm) {
+    var formStatus = leadForm.querySelector('.form__status');
+    var formShownAt = Date.now();
+    var setStatus = function (text, kind) {
+      formStatus.textContent = text;
+      formStatus.className = 'form__status' + (kind ? ' is-' + kind : '');
+    };
+
+    leadForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (!leadForm.checkValidity()) {
+        leadForm.reportValidity();
+        return;
+      }
+      var hook = leadForm.getAttribute('data-webhook');
+      // Bots fill the hidden field or submit instantly: pretend it worked.
+      if (leadForm.elements.website.value || Date.now() - formShownAt < 3000) {
+        setStatus('Thanks, we got your request.', 'ok');
+        return;
+      }
+      if (!hook) {
+        setStatus('The form is not connected yet. Please use the chat button.', 'error');
+        openChat();
+        return;
+      }
+
+      var name = leadForm.elements.name.value.trim();
+      var space = name.indexOf(' ');
+      var body = new URLSearchParams();
+      body.set('name', name);
+      body.set('firstName', space > 0 ? name.slice(0, space) : name);
+      body.set('lastName', space > 0 ? name.slice(space + 1).trim() : '');
+      body.set('email', leadForm.elements.email.value.trim());
+      body.set('phone', leadForm.elements.phone.value.trim());
+      body.set('vehicle', leadForm.elements.vehicle.value.trim());
+      body.set('service', leadForm.elements.service.value);
+      body.set('message', leadForm.elements.message.value.trim());
+      body.set('source', 'Website quote request');
+      body.set('page', window.location.href);
+
+      var submit = leadForm.querySelector('button[type="submit"]');
+      submit.disabled = true;
+      setStatus('Sending...', '');
+      fetch(hook, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: body.toString()
+      }).then(function (res) {
+        if (res.type !== 'opaque' && !res.ok) throw new Error('bad response');
+        leadForm.reset();
+        formShownAt = Date.now();
+        setStatus('Thanks, we got your quote request. We will be in touch soon.', 'ok');
+      }).catch(function () {
+        setStatus('Something went wrong. Please call us or use the chat button.', 'error');
+      }).then(function () {
+        submit.disabled = false;
+      });
+    });
+  }
+
+  /* ---------- FAQ search ---------- */
+  var faqSearch = document.getElementById('faq-search');
+  if (faqSearch) {
+    var faqGroups = document.querySelectorAll('.faqgroup');
+    var faqEmpty = document.getElementById('faq-empty');
+    faqSearch.addEventListener('input', function () {
+      var q = faqSearch.value.trim().toLowerCase();
+      var any = false;
+      faqGroups.forEach(function (g) {
+        var shown = 0;
+        g.querySelectorAll('details').forEach(function (d) {
+          var match = !q || d.textContent.toLowerCase().indexOf(q) > -1;
+          d.hidden = !match;
+          if (match) shown += 1;
+          if (q.length > 2) d.open = match;
+        });
+        g.hidden = shown === 0;
+        if (shown) any = true;
+      });
+      if (faqEmpty) faqEmpty.hidden = any;
+    });
+  }
 
   /* ---------- Gallery lightbox ---------- */
   var viewer = document.getElementById('viewer');

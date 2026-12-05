@@ -21,17 +21,47 @@
     <priority>0.3</priority>
   </url>
   <url>
-    <loc>https://zephyrcustomz.com/gallery</loc>
+    <loc>https://zephyrcustomz.com/showroom</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://zephyrcustomz.com/car-wraps</loc>
+    <loc>https://zephyrcustomz.com/blog</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://zephyrcustomz.com/faq</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://zephyrcustomz.com/ppf-vs-wrap</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://zephyrcustomz.com/is-ceramic-coating-worth-it</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://zephyrcustomz.com/tesla-ppf-nj</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://zephyrcustomz.com/about</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://zephyrcustomz.com/ppf</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://zephyrcustomz.com/paint-protection</loc>
+    <loc>https://zephyrcustomz.com/ceramic-coating</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -41,7 +71,17 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://zephyrcustomz.com/detailing-tint</loc>
+    <loc>https://zephyrcustomz.com/window-tint</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://zephyrcustomz.com/detailing</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://zephyrcustomz.com/car-wraps</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
