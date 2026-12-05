@@ -309,6 +309,27 @@
     openChat();
   });
 
+  /* ---------- Attribution: remember where the visit came from (this tab only) ---------- */
+  var ATTR_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'gclid', 'fbclid'];
+  var attribution = {};
+  try {
+    attribution = JSON.parse(sessionStorage.getItem('zc_attr') || '{}');
+    if (!attribution.landing_page) {
+      var qs = new URLSearchParams(window.location.search);
+      ATTR_KEYS.forEach(function (k) {
+        var v = qs.get(k);
+        if (v) attribution[k] = v.slice(0, 200);
+      });
+      attribution.landing_page = window.location.origin + window.location.pathname;
+      if (document.referrer && document.referrer.indexOf(window.location.origin) !== 0) {
+        attribution.referrer = document.referrer.slice(0, 300);
+      }
+      sessionStorage.setItem('zc_attr', JSON.stringify(attribution));
+    }
+  } catch (err) {
+    attribution = {};
+  }
+
   /* ---------- Contact form: posts to a GHL inbound webhook ---------- */
   var leadForm = document.getElementById('lead-form');
   if (leadForm) {
@@ -350,6 +371,9 @@
       body.set('message', leadForm.elements.message.value.trim());
       body.set('source', 'Website quote request');
       body.set('page', window.location.href);
+      Object.keys(attribution).forEach(function (k) {
+        if (attribution[k]) body.set(k, attribution[k]);
+      });
 
       var submit = leadForm.querySelector('button[type="submit"]');
       submit.disabled = true;

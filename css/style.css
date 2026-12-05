@@ -129,7 +129,7 @@ button { cursor: pointer; }
 }
 
 .brand { display: block; flex: none; line-height: 0; }
-.brand img { width: auto; height: 3.25rem; }
+.brand img { width: auto; max-width: none; height: 3.25rem; }
 
 .nav__right { margin-left: auto; display: flex; align-items: center; gap: 1rem; }
 .nav__cta { padding: 0.7rem 1rem; font-size: 0.75rem; }
@@ -846,7 +846,8 @@ h1, h2, h3 { font-weight: 800; text-transform: uppercase; letter-spacing: -0.035
 .gallery.gallery--preview { grid-template-columns: 1fr; }
 .gallery--preview .project img { aspect-ratio: 4 / 3; }
 .gallery--preview .project__title { font-size: 1.125rem; }
-.nav__menu > ul:not(.social) a[aria-current="page"] { color: var(--cyan); }
+.nav__menu > ul:not(.social) a[aria-current="page"],
+.nav__menu > ul:not(.social) a[aria-current="true"] { color: var(--cyan); }
 .viewer__media.is-single .viewer__count,
 .viewer__media.is-single .viewer__nav,
 .viewer__media.is-single .viewer__thumbs { display: none; }
@@ -1411,10 +1412,20 @@ html:has(dialog[open]) { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
 }
 
-/* ---------- Header: seven links fit between 1024px and 1280px ---------- */
+/* ---------- Header: eight links fit between 1024px and 1280px ---------- */
 @media (min-width: 64em) {
   .nav__menu > ul:not(.social) > li > a { white-space: nowrap; }
-  .nav__menu > ul:not(.social) { gap: clamp(1rem, 2.2vw, 2.5rem); }
+  .nav__menu > ul:not(.social) { gap: clamp(0.85rem, 1.7vw, 2.25rem); }
+}
+@media (min-width: 64em) and (max-width: 79.99em) {
+  .nav__menu > ul:not(.social) a { font-size: 0.8125rem; }
+  .nav__right { gap: 0.9rem; }
+  .social--nav { display: none; }
+}
+@media (min-width: 64em) and (max-width: 71.99em) {
+  .nav__menu > ul:not(.social) { gap: 0.8rem; }
+  .nav__menu > ul:not(.social) a { font-size: 0.75rem; letter-spacing: 0.08em; }
+  .nav__cta { padding: 0.8rem 1rem; font-size: 0.75rem; }
 }
 
 @media (max-width: 47.99em) { /* guide tables become stacked cards on phones */
