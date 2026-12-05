@@ -308,35 +308,6 @@
     openChat();
   });
 
-  /* ---------- Black Friday countdown ---------- */
-  var offers = document.getElementById('offers');
-  if (offers) {
-    var endAt = Date.parse(offers.getAttribute('data-end'));
-    var cdEls = {
-      days: document.querySelector('[data-cd="days"]'),
-      hours: document.querySelector('[data-cd="hours"]'),
-      minutes: document.querySelector('[data-cd="minutes"]'),
-      seconds: document.querySelector('[data-cd="seconds"]')
-    };
-    var cdTimer = null;
-    var tickOffers = function () {
-      var left = endAt - Date.now();
-      if (isNaN(endAt) || left <= 0) {
-        offers.hidden = true;
-        document.querySelectorAll('[data-promo]').forEach(function (el) { el.hidden = true; });
-        if (cdTimer) window.clearInterval(cdTimer);
-        return;
-      }
-      var s = Math.floor(left / 1000);
-      cdEls.days.textContent = pad(Math.floor(s / 86400));
-      cdEls.hours.textContent = pad(Math.floor(s % 86400 / 3600));
-      cdEls.minutes.textContent = pad(Math.floor(s % 3600 / 60));
-      cdEls.seconds.textContent = pad(s % 60);
-    };
-    tickOffers();
-    cdTimer = window.setInterval(tickOffers, 1000);
-  }
-
   /* ---------- Gallery lightbox ---------- */
   var viewer = document.getElementById('viewer');
   var current = { slug: null, index: 0, trigger: null };
