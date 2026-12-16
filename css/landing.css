@@ -1,0 +1,66 @@
+/* PPF / ceramic landing pages. Loaded after style.css. */
+.lp-hero { position: relative; isolation: isolate; }
+.lp-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(90deg, rgba(8, 8, 8, 0.95), rgba(8, 8, 8, 0.7) 55%, rgba(8, 8, 8, 0.82)),
+    url("../assets/images/projects/mercedes-e53/01.jpg") center / cover no-repeat;
+}
+.lp-hero__inner { display: grid; gap: var(--space-4); align-items: center; }
+.lp-hero__inner > * { min-width: 0; }
+.lp-form { padding: 1.25rem; background: rgba(14, 14, 14, 0.94); border: 1px solid var(--line); border-top: 3px solid var(--cyan); scroll-margin-top: calc(var(--nav-h) + 1rem); }
+.lp-form .form__note { margin-bottom: var(--space-2); }
+.lp-photo img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border: 1px solid var(--line); }
+
+.lp-packs { display: grid; gap: var(--space-3); margin-top: var(--space-4); }
+.lp-pack { position: relative; display: flex; flex-direction: column; min-width: 0; padding: 1.75rem 1.25rem 1.25rem; background: var(--surface); border: 1px solid var(--line); }
+.lp-pack--main { border-color: var(--cyan); box-shadow: 0 0 28px rgba(0, 245, 255, 0.14); }
+.lp-pack__tag { position: absolute; top: 0; left: 1.25rem; transform: translateY(-50%); padding: 0.25rem 0.6rem; font-size: 0.6875rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: var(--bg); background: var(--cyan); }
+.lp-pack h3 { font-size: 1.25rem; text-transform: uppercase; }
+.lp-pack > p { margin-top: 0.5rem; color: var(--muted); }
+.lp-pack .ticks { margin-block: var(--space-3); flex: 1; align-content: start; }
+
+.lp-legend { display: flex; align-items: center; justify-content: center; gap: 0.5rem; margin-top: var(--space-2); color: var(--muted); }
+.lp-legend__key { width: 0.875rem; height: 0.875rem; background: var(--cyan); }
+.lp-pack .car { display: block; width: 8.5rem; max-width: 100%; height: auto; margin: var(--space-3) auto 0; }
+.car__panel { fill: #262626; stroke: #5a5a5a; stroke-width: 1; }
+.car__panel.is-covered { fill: var(--cyan); stroke: var(--bg); }
+.car__glass { fill: #0c0c0c; stroke: #3a3a3a; stroke-width: 1; }
+.car__wheel { fill: #000; stroke: #444; stroke-width: 1; }
+
+@media (min-width: 40em) {
+  .lp-packs { grid-template-columns: repeat(2, 1fr); }
+  .lp-form { padding: 1.75rem; }
+}
+@media (min-width: 64em) {
+  .lp-hero__inner { grid-template-columns: 1.1fr 0.9fr; gap: var(--space-5); }
+  .lp-packs { grid-template-columns: repeat(4, 1fr); }
+}
+
+.lp-hero--ceramic::before {
+  background:
+    linear-gradient(90deg, rgba(8, 8, 8, 0.95), rgba(8, 8, 8, 0.7) 55%, rgba(8, 8, 8, 0.82)),
+    url("../assets/images/projects/mercedes-gle/03.jpg") center / cover no-repeat;
+}
+.lp-gets { display: grid; gap: var(--space-3); margin-top: var(--space-4); }
+.lp-get { min-width: 0; padding: 1.5rem 1.25rem; background: var(--surface); border: 1px solid var(--line); border-top: 3px solid var(--cyan); }
+.lp-get__tag { font-size: 0.6875rem; font-weight: 800; letter-spacing: 0.18em; text-transform: uppercase; color: var(--cyan); }
+.lp-get h3 { margin-top: 0.6rem; font-size: 1.25rem; text-transform: uppercase; }
+.lp-get h3 + p { margin-top: 0.5rem; color: var(--muted); }
+@media (min-width: 40em) { .lp-gets { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 64em) { .lp-gets { grid-template-columns: repeat(4, 1fr); } }
+
+/* five install steps on these pages (the site default is four) */
+@media (min-width: 64em) { .steps { grid-template-columns: repeat(5, 1fr); } }
+
+/* phones: the tall crop shows wall signage, so dim the photo more */
+@media (max-width: 63.99em) {
+  .lp-hero--ceramic::before {
+    background:
+      linear-gradient(rgba(8, 8, 8, 0.92), rgba(8, 8, 8, 0.92)),
+      url("../assets/images/projects/mercedes-gle/03.jpg") center / cover no-repeat;
+  }
+}
