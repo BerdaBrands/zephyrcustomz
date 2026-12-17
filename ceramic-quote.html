@@ -83,43 +83,11 @@
           <li>Hand applied</li>
           <li>Paint prep first</li>
         </ul>
+        <p class="lp-price">Ceramic coating <strong>$499</strong></p>
         <div class="phero__actions">
           <a class="btn btn--primary" data-open-chat href="#contact">Get a free quote <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
           <a class="btn btn--outline" href="tel:+12015461137">Call (201) 546-1137</a>
         </div>
-      </div>
-      <div class="lp-form" id="contact">
-        <h2 class="form__title">Get your ceramic quote</h2>
-        <p class="form__note">We use your details only to reply to your quote request. This form does not sign you up for text messages.</p>
-        <form class="lead-form" id="lead-form" novalidate data-webhook="https://services.leadconnectorhq.com/hooks/dLZ2F1yPOZ71zKbc9miE/webhook-trigger/609c026c-1bf0-4ed0-9bca-98d47b78ed68">
-          <div class="field">
-            <label for="lf-name">Name</label>
-            <input id="lf-name" name="name" type="text" autocomplete="name" required>
-          </div>
-          <div class="field">
-            <label for="lf-email">Email (optional)</label>
-            <input id="lf-email" name="email" type="email" autocomplete="email">
-          </div>
-          <div class="field">
-            <label for="lf-phone">Phone</label>
-            <input id="lf-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" pattern="[0-9+\(\)\-\.\s]{10,}" title="Enter a phone number with at least 10 digits" required>
-          </div>
-          <div class="field">
-            <label for="lf-vehicle">Vehicle</label>
-                <input id="lf-vehicle" name="vehicle" type="text" placeholder="Year, make, model" required>
-          </div>
-          <input type="hidden" name="service" value="Ceramic Coating">
-          <div class="field field--full">
-            <label for="lf-message">Project details (optional)</label>
-            <textarea id="lf-message" name="message" rows="4"></textarea>
-          </div>
-          <div class="field field--hp" aria-hidden="true">
-            <label for="lf-website">Leave this field empty</label>
-            <input id="lf-website" name="website" type="text" tabindex="-1" autocomplete="off">
-          </div>
-          <button class="btn btn--primary btn--block" type="submit">Get a quote</button>
-          <p class="form__status" role="status" aria-live="polite"></p>
-        </form>
       </div>
     </div>
   </section>
@@ -338,13 +306,47 @@
       </div>
     </div>
   </section>
-  <section class="svc-cta" aria-labelledby="cta-title">
-    <div class="container svc-cta__inner">
-      <h2 id="cta-title">Ready for that gloss?</h2>
-      <div class="svc-hero__actions">
-        <a class="btn btn--primary" data-open-chat href="#contact">Get a free quote <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-        <a class="btn btn--outline" href="tel:+12015461137">Call (201) 546-1137</a>
-      </div>
+  <section class="section lp-quote" aria-labelledby="quote-title">
+    <div class="container">
+      <header class="section__head section__head--center">
+        <p class="eyebrow eyebrow--lines">Free quote</p>
+        <h2 class="svc-h2" id="quote-title">Ready for that gloss?</h2>
+        <p class="lp-quote__sub">Ceramic coating is $499. Tell us about your car and we will get back to you.</p>
+      </header>
+        <div class="lp-form" id="contact">
+          <h3 class="form__title">Get your ceramic quote</h3>
+          <p class="form__note">We use your details only to reply to your quote request. This form does not sign you up for text messages.</p>
+          <form class="lead-form" id="lead-form" novalidate data-webhook="https://services.leadconnectorhq.com/hooks/dLZ2F1yPOZ71zKbc9miE/webhook-trigger/609c026c-1bf0-4ed0-9bca-98d47b78ed68">
+            <div class="field">
+              <label for="lf-name">Name</label>
+              <input id="lf-name" name="name" type="text" autocomplete="name" required>
+            </div>
+            <div class="field">
+              <label for="lf-email">Email (optional)</label>
+              <input id="lf-email" name="email" type="email" autocomplete="email">
+            </div>
+            <div class="field">
+              <label for="lf-phone">Phone</label>
+              <input id="lf-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" pattern="[0-9+\(\)\-\.\s]{10,}" title="Enter a phone number with at least 10 digits" required>
+            </div>
+            <div class="field">
+              <label for="lf-vehicle">Vehicle</label>
+                  <input id="lf-vehicle" name="vehicle" type="text" placeholder="Year, make, model" required>
+            </div>
+            <input type="hidden" name="service" value="Ceramic Coating">
+            <div class="field field--full">
+              <label for="lf-message">Project details (optional)</label>
+              <textarea id="lf-message" name="message" rows="4"></textarea>
+            </div>
+            <div class="field field--hp" aria-hidden="true">
+              <label for="lf-website">Leave this field empty</label>
+              <input id="lf-website" name="website" type="text" tabindex="-1" autocomplete="off">
+            </div>
+            <button class="btn btn--primary btn--block" type="submit">Get a quote</button>
+            <p class="form__status" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      <p class="lp-quote__call">Prefer to talk? Call <a href="tel:+12015461137">(201) 546-1137</a></p>
     </div>
   </section>
 </main>

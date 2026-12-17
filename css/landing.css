@@ -9,8 +9,10 @@
     linear-gradient(90deg, rgba(8, 8, 8, 0.95), rgba(8, 8, 8, 0.7) 55%, rgba(8, 8, 8, 0.82)),
     url("../assets/images/projects/mercedes-e53/01.jpg") center / cover no-repeat;
 }
-.lp-hero__inner { display: grid; gap: var(--space-4); align-items: center; }
 .lp-hero__inner > * { min-width: 0; }
+.lp-hero .phero__copy { max-width: 44rem; }
+.lp-price { margin-top: var(--space-3); font-size: 1rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.lp-price strong { display: block; margin-top: 0.15rem; font-size: clamp(2rem, 7vw, 3rem); line-height: 1; letter-spacing: 0; color: var(--cyan); }
 .lp-form { padding: 1.25rem; background: rgba(14, 14, 14, 0.94); border: 1px solid var(--line); border-top: 3px solid var(--cyan); scroll-margin-top: calc(var(--nav-h) + 1rem); }
 .lp-form .form__note { margin-bottom: var(--space-2); }
 .lp-photo img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border: 1px solid var(--line); }
@@ -36,7 +38,6 @@
   .lp-form { padding: 1.75rem; }
 }
 @media (min-width: 64em) {
-  .lp-hero__inner { grid-template-columns: 1.1fr 0.9fr; gap: var(--space-5); }
   .lp-packs { grid-template-columns: repeat(4, 1fr); }
 }
 
@@ -64,3 +65,15 @@
       url("../assets/images/projects/mercedes-gle/03.jpg") center / cover no-repeat;
   }
 }
+
+/* prices on the coverage cards */
+.lp-pack__price { margin-top: 0.75rem; font-size: 1.75rem; font-weight: 800; line-height: 1; color: var(--cyan); }
+.lp-pack__price span { display: block; margin-bottom: 0.3rem; font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+.lp-packs__note { margin-top: var(--space-3); text-align: center; color: var(--muted); }
+
+/* quote form near the bottom of the page */
+.lp-quote__sub { margin-top: var(--space-2); max-width: 38rem; margin-inline: auto; color: var(--muted); }
+.lp-quote .lp-form { max-width: 46rem; margin: var(--space-4) auto 0; }
+.lp-quote__call { margin-top: var(--space-3); text-align: center; color: var(--muted); }
+.lp-quote__call a { color: var(--cyan); font-weight: 700; }
+@media (min-width: 64em) { .lp-pack > p:not(.lp-pack__price) { min-height: 3.1em; } }
